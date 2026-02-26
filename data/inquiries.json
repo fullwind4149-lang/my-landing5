@@ -1,0 +1,48 @@
+{
+  "tableName": "inquiries",
+  "description": "강의 문의 데이터",
+  "fields": [
+    {
+      "name": "id",
+      "type": "text",
+      "description": "Unique identifier"
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "description": "문의자 이름"
+    },
+    {
+      "name": "email",
+      "type": "text",
+      "description": "문의자 이메일"
+    },
+    {
+      "name": "phone",
+      "type": "text",
+      "description": "연락처"
+    },
+    {
+      "name": "subject",
+      "type": "text",
+      "description": "문의 제목"
+    },
+    {
+      "name": "message",
+      "type": "rich_text",
+      "description": "문의 내용"
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "description": "문의 상태",
+      "options": ["pending", "processing", "completed"]
+    },
+    {
+      "name": "inquiry_date",
+      "type": "datetime",
+      "description": "문의 일시"
+    }
+  ],
+  "data": []
+}

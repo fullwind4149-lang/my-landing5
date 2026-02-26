@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터 관리 - 추경여 강사</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .tab-button {
+            padding: 12px 24px;
+            background: #e5e7eb;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 8px 8px 0 0;
+        }
+        .tab-button.active {
+            background: #3b82f6;
+            color: white;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            text-align: left;
+        }
+        .data-table th {
+            background: #f3f4f6;
+            font-weight: 600;
+        }
+        .data-table tr:hover {
+            background: #f9fafb;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto px-6 py-8">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">
+                    <i class="fas fa-database mr-3 text-blue-600"></i>
+                    데이터베이스 관리
+                </h1>
+                <a href="index.html" class="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-home mr-2"></i>
+                    메인으로
+                </a>
+            </div>
+
+            <!-- 탭 버튼 -->
+            <div class="flex gap-2 mb-6">
+                <button class="tab-button active" onclick="showTab('inquiries')">
+                    <i class="fas fa-envelope mr-2"></i>문의 (Inquiries)
+                </button>
+                <button class="tab-button" onclick="showTab('reviews')">
+                    <i class="fas fa-star mr-2"></i>리뷰 (Reviews)
+                </button>
+                <button class="tab-button" onclick="showTab('references')">
+                    <i class="fas fa-briefcase mr-2"></i>레퍼런스 (References)
+                </button>
+            </div>
+
+            <!-- Inquiries 탭 -->
+            <div id="inquiries-tab" class="tab-content">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-gray-700">문의 데이터</h2>
+                    <div class="flex gap-2">
+                        <button onclick="loadInquiries()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                            <i class="fas fa-sync mr-2"></i>새로고침
+                        </button>
+                        <button onclick="exportData('inquiries')" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                            <i class="fas fa-download mr-2"></i>내보내기
+                        </button>
+                    </div>
+                </div>
+                <div id="inquiries-content" class="overflow-x-auto">
+                    <p class="text-gray-500">로딩 중...</p>
+                </div>
+            </div>
+
+            <!-- Reviews 탭 -->
+            <div id="reviews-tab" class="tab-content hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-gray-700">리뷰 데이터</h2>
+                    <div class="flex gap-2">
+                        <button onclick="loadReviews()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                            <i class="fas fa-sync mr-2"></i>새로고침
+                        </button>
+                        <button onclick="exportData('reviews')" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                            <i class="fas fa-download mr-2"></i>내보내기
+                        </button>
+                    </div>
+                </div>
+                <div id="reviews-content" class="overflow-x-auto">
+                    <p class="text-gray-500">로딩 중...</p>
+                </div>
+            </div>
+
+            <!-- References 탭 -->
+            <div id="references-tab" class="tab-content hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-gray-700">레퍼런스 데이터</h2>
+                    <div class="flex gap-2">
+                        <button onclick="loadReferences()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                            <i class="fas fa-sync mr-2"></i>새로고침
+                        </button>
+                        <button onclick="exportData('references')" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                            <i class="fas fa-download mr-2"></i>내보내기
+                        </button>
+                    </div>
+                </div>
+                <div id="references-content" class="overflow-x-auto">
+                    <p class="text-gray-500">로딩 중...</p>
+                </div>
+            </div>
+
+            <!-- 안내 메시지 -->
+            <div class="mt-8 p-6 bg-blue-50 border border-blue-200 rounded-lg">
+                <h3 class="text-lg font-bold text-blue-900 mb-3">
+                    <i class="fas fa-info-circle mr-2"></i>사용 안내
+                </h3>
+                <ul class="space-y-2 text-blue-800">
+                    <li><i class="fas fa-check mr-2"></i><strong>새로고침:</strong> 최신 데이터를 불러옵니다.</li>
+                    <li><i class="fas fa-check mr-2"></i><strong>내보내기:</strong> 현재 데이터를 JSON 파일로 다운로드합니다.</li>
+                    <li><i class="fas fa-check mr-2"></i><strong>데이터 편집:</strong> RESTful API를 통해 웹사이트에서 실시간으로 관리됩니다.</li>
+                    <li><i class="fas fa-check mr-2"></i><strong>백업 파일:</strong> data 폴더에 JSON 파일 형태로 저장됩니다.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 탭 전환
+        function showTab(tabName) {
+            // 모든 탭 숨기기
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // 모든 버튼 비활성화
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 선택된 탭 표시
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            event.target.classList.add('active');
+            
+            // 데이터 로드
+            if (tabName === 'inquiries') loadInquiries();
+            if (tabName === 'reviews') loadReviews();
+            if (tabName === 'references') loadReferences();
+        }
+
+        // 문의 데이터 로드
+        async function loadInquiries() {
+            try {
+                const response = await fetch('tables/inquiries?limit=100&sort=-created_at');
+                const data = await response.json();
+                
+                let html = '<table class="data-table"><thead><tr>';
+                html += '<th>ID</th><th>이름</th><th>이메일</th><th>연락처</th><th>제목</th><th>상태</th><th>문의일</th>';
+                html += '</tr></thead><tbody>';
+                
+                if (data.data && data.data.length > 0) {
+                    data.data.forEach(item => {
+                        html += '<tr>';
+                        html += `<td class="text-xs">${item.id.substring(0, 8)}...</td>`;
+                        html += `<td>${item.name}</td>`;
+                        html += `<td>${item.email}</td>`;
+                        html += `<td>${item.phone || '-'}</td>`;
+                        html += `<td>${item.subject}</td>`;
+                        html += `<td><span class="px-2 py-1 rounded text-xs ${getStatusColor(item.status)}">${getStatusText(item.status)}</span></td>`;
+                        html += `<td>${formatDate(item.created_at)}</td>`;
+                        html += '</tr>';
+                    });
+                } else {
+                    html += '<tr><td colspan="7" class="text-center text-gray-500">데이터가 없습니다.</td></tr>';
+                }
+                
+                html += '</tbody></table>';
+                document.getElementById('inquiries-content').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading inquiries:', error);
+                document.getElementById('inquiries-content').innerHTML = '<p class="text-red-500">데이터 로드 실패</p>';
+            }
+        }
+
+        // 리뷰 데이터 로드
+        async function loadReviews() {
+            try {
+                const response = await fetch('tables/reviews?limit=100&sort=-created_at');
+                const data = await response.json();
+                
+                let html = '<table class="data-table"><thead><tr>';
+                html += '<th>ID</th><th>작성자</th><th>강의명</th><th>평점</th><th>리뷰</th><th>공개</th><th>작성일</th>';
+                html += '</tr></thead><tbody>';
+                
+                if (data.data && data.data.length > 0) {
+                    data.data.forEach(item => {
+                        html += '<tr>';
+                        html += `<td class="text-xs">${item.id.substring(0, 8)}...</td>`;
+                        html += `<td>${item.reviewer_name}</td>`;
+                        html += `<td>${item.course_name}</td>`;
+                        html += `<td>${generateStars(item.rating)}</td>`;
+                        html += `<td class="max-w-xs truncate">${item.review_text}</td>`;
+                        html += `<td>${item.is_visible ? '✅' : '❌'}</td>`;
+                        html += `<td>${formatDate(item.created_at)}</td>`;
+                        html += '</tr>';
+                    });
+                } else {
+                    html += '<tr><td colspan="7" class="text-center text-gray-500">데이터가 없습니다.</td></tr>';
+                }
+                
+                html += '</tbody></table>';
+                document.getElementById('reviews-content').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading reviews:', error);
+                document.getElementById('reviews-content').innerHTML = '<p class="text-red-500">데이터 로드 실패</p>';
+            }
+        }
+
+        // 레퍼런스 데이터 로드
+        async function loadReferences() {
+            try {
+                const response = await fetch('tables/references?limit=100&sort=-created_at');
+                const data = await response.json();
+                
+                let html = '<table class="data-table"><thead><tr>';
+                html += '<th>ID</th><th>제목</th><th>카테고리</th><th>클라이언트</th><th>주요</th><th>날짜</th>';
+                html += '</tr></thead><tbody>';
+                
+                if (data.data && data.data.length > 0) {
+                    data.data.forEach(item => {
+                        html += '<tr>';
+                        html += `<td class="text-xs">${item.id.substring(0, 8)}...</td>`;
+                        html += `<td>${item.title}</td>`;
+                        html += `<td><span class="px-2 py-1 rounded text-xs bg-blue-100 text-blue-800">${item.category}</span></td>`;
+                        html += `<td>${item.client}</td>`;
+                        html += `<td>${item.is_featured ? '⭐' : '-'}</td>`;
+                        html += `<td>${formatDate(item.created_at)}</td>`;
+                        html += '</tr>';
+                    });
+                } else {
+                    html += '<tr><td colspan="6" class="text-center text-gray-500">데이터가 없습니다.</td></tr>';
+                }
+                
+                html += '</tbody></table>';
+                document.getElementById('references-content').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading references:', error);
+                document.getElementById('references-content').innerHTML = '<p class="text-red-500">데이터 로드 실패</p>';
+            }
+        }
+
+        // 데이터 내보내기
+        async function exportData(tableName) {
+            try {
+                const response = await fetch(`tables/${tableName}?limit=1000`);
+                const data = await response.json();
+                
+                const exportData = {
+                    tableName: tableName,
+                    exportDate: new Date().toISOString(),
+                    totalRecords: data.total,
+                    data: data.data
+                };
+                
+                const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${tableName}_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                alert('데이터가 성공적으로 내보내졌습니다!');
+            } catch (error) {
+                console.error('Error exporting data:', error);
+                alert('데이터 내보내기 실패');
+            }
+        }
+
+        // 유틸리티 함수
+        function formatDate(timestamp) {
+            if (!timestamp) return '-';
+            const date = new Date(timestamp);
+            return date.toLocaleDateString('ko-KR') + ' ' + date.toLocaleTimeString('ko-KR');
+        }
+
+        function getStatusColor(status) {
+            switch (status) {
+                case 'pending': return 'bg-yellow-100 text-yellow-800';
+                case 'processing': return 'bg-blue-100 text-blue-800';
+                case 'completed': return 'bg-green-100 text-green-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function getStatusText(status) {
+            switch (status) {
+                case 'pending': return '대기중';
+                case 'processing': return '처리중';
+                case 'completed': return '완료';
+                default: return status;
+            }
+        }
+
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 0; i < 5; i++) {
+                stars += i < rating ? '⭐' : '☆';
+            }
+            return stars;
+        }
+
+        // 초기 로드
+        window.addEventListener('DOMContentLoaded', function() {
+            loadInquiries();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "tableName": "references",
+  "description": "레퍼런스 데이터",
+  "fields": [
+    {
+      "name": "id",
+      "type": "text",
+      "description": "Unique identifier"
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "description": "레퍼런스 제목"
+    },
+    {
+      "name": "category",
+      "type": "text",
+      "description": "카테고리",
+      "options": ["강의", "프로젝트", "컨설팅", "워크샵", "기타"]
+    },
+    {
+      "name": "client",
+      "type": "text",
+      "description": "클라이언트/기관명"
+    },
+    {
+      "name": "description",
+      "type": "rich_text",
+      "description": "상세 설명"
+    },
+    {
+      "name": "date",
+      "type": "datetime",
+      "description": "진행 날짜"
+    },
+    {
+      "name": "image_url",
+      "type": "text",
+      "description": "이미지 URL"
+    },
+    {
+      "name": "is_featured",
+      "type": "bool",
+      "description": "주요 레퍼런스 여부"
+    }
+  ],
+  "data": [
+    {
+      "title": "S글로벌 한국문화 AI 콘텐츠 개발",
+      "category": "프로젝트",
+      "client": "S글로벌 회사",
+      "description": "글로벌 기업의 한국 문화 교육 콘텐츠를 AI 기술을 활용하여 개발. 다양한 국가의 임직원들을 대상으로 한국 전통 문화를 효과적으로 전달하는 콘텐츠 개발.",
+      "date": "2024-01-01T00:00:00Z",
+      "image_url": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800",
+      "is_featured": true
+    },
+    {
+      "title": "대학교 AI 활용 특강",
+      "category": "강의",
+      "client": "국내 주요 대학교",
+      "description": "대학생들을 대상으로 한 AI 활용 실무 교육. 창의적 콘텐츠 제작과 전통 문화의 현대적 해석에 초점.",
+      "date": "2023-12-01T00:00:00Z",
+      "image_url": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800",
+      "is_featured": true
+    },
+    {
+      "title": "문화재단 AI 컨설팅",
+      "category": "컨설팅",
+      "client": "문화재단",
+      "description": "문화재단의 디지털 트랜스포메이션 컨설팅. 전통 문화 콘텐츠를 AI 기술로 현대화하는 전략 수립.",
+      "date": "2023-11-01T00:00:00Z",
+      "image_url": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=800",
+      "is_featured": false
+    },
+    {
+      "title": "기업 문화혁신 워크샵",
+      "category": "워크샵",
+      "client": "다수 기업",
+      "description": "기업의 문화혁신을 위한 1일 워크샵. AI 툴을 활용한 창의적 문제 해결 방법론 교육.",
+      "date": "2024-01-25T00:00:00Z",
+      "image_url": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800",
+      "is_featured": false
+    }
+  ]
+}

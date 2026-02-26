@@ -1,0 +1,67 @@
+{
+  "tableName": "reviews",
+  "description": "수강생 리뷰 데이터",
+  "fields": [
+    {
+      "name": "id",
+      "type": "text",
+      "description": "Unique identifier"
+    },
+    {
+      "name": "reviewer_name",
+      "type": "text",
+      "description": "리뷰 작성자 이름"
+    },
+    {
+      "name": "course_name",
+      "type": "text",
+      "description": "강의명"
+    },
+    {
+      "name": "rating",
+      "type": "number",
+      "description": "평점 (1-5)"
+    },
+    {
+      "name": "review_text",
+      "type": "rich_text",
+      "description": "리뷰 내용"
+    },
+    {
+      "name": "review_date",
+      "type": "datetime",
+      "description": "리뷰 작성일"
+    },
+    {
+      "name": "is_visible",
+      "type": "bool",
+      "description": "공개 여부"
+    }
+  ],
+  "data": [
+    {
+      "reviewer_name": "김민지",
+      "course_name": "AI 활용 한국문화 강의",
+      "rating": 5,
+      "review_text": "전통 문화에 대한 깊은 이해와 AI 기술을 접목한 강의가 정말 인상적이었습니다. 추경여 강사님의 설명은 항상 명확하고 직관적입니다.",
+      "review_date": "2024-02-14T00:00:00Z",
+      "is_visible": true
+    },
+    {
+      "reviewer_name": "박지훈",
+      "course_name": "전통문화 콘텐츠 개발",
+      "rating": 5,
+      "review_text": "기업 컨설팅을 받았는데, 우리 회사의 브랜드에 한국적 정체성을 효과적으로 부여하는 방법을 배웠습니다. 후회 없는 선택이었습니다.",
+      "review_date": "2024-01-31T00:00:00Z",
+      "is_visible": true
+    },
+    {
+      "reviewer_name": "이수민",
+      "course_name": "AI 도구 활용 워크샵",
+      "rating": 5,
+      "review_text": "실무에 바로 적용할 수 있는 AI 툴과 기법을 배웠습니다. 특히 창의적인 콘텐츠 제작 방법이 인상적이었어요!",
+      "review_date": "2024-02-21T00:00:00Z",
+      "is_visible": true
+    }
+  ]
+}
